@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>💸 My Expenses</h4>
+    <a href="/expenses/add/" class="btn btn-primary">+ Add Expense</a>
+</div>
+
+<div class="card p-4 mb-3">
+    <form method="GET" class="row g-2">
+        <div class="col-md-4">
+            <select name="category" class="form-select">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.id }}" {% if request.GET.category == cat.id|stringformat:"s" %}selected{% endif %}>{{ cat.icon }} {{ cat.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select name="month" class="form-select">
+                <option value="">All Months</option>
+                {% for i in "123456789101112" %}{% endfor %}
+                <option value="1">January</option>
+                <option value="2">February</option>
+                <option value="3">March</option>
+                <option value="4">April</option>
+                <option value="5">May</option>
+                <option value="6">June</option>
+                <option value="7">July</option>
+                <option value="8">August</option>
+                <option value="9">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-outline-primary w-100">Filter</button>
+        </div>
+    </form>
+</div>
+
+<div class="card p-4">
+    <div class="d-flex justify-content-between mb-3">
+        <span class="text-muted">{{ expenses.count }} expenses</span>
+        <strong>Total: ₹{{ total }}</strong>
+    </div>
+    <table class="table table-hover">
+        <thead><tr><th>Title</th><th>Category</th><th>Amount</th><th>Date</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for e in expenses %}
+        <tr>
+            <td>{{ e.title }}<br><small class="text-muted">{{ e.note }}</small></td>
+            <td>{{ e.category.icon }} {{ e.category.name }}</td>
+            <td><strong>₹{{ e.amount }}</strong></td>
+            <td>{{ e.date }}</td>
+            <td>
+                <a href="/expenses/edit/{{ e.pk }}/" class="btn btn-sm btn-outline-secondary">Edit</a>
+                <a href="/expenses/delete/{{ e.pk }}/" class="btn btn-sm btn-outline-danger">Delete</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center text-muted">No expenses found!</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

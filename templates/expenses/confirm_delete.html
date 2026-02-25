@@ -1,0 +1,18 @@
+{% extends 'base.html' %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card p-4 text-center">
+      <h4>🗑️ Delete Expense?</h4>
+      <p class="text-muted">
+        Are you sure you want to delete
+        <strong>{{ expense.title }}</strong> (₹{{ expense.amount }})?
+      </p>
+      <form method="POST">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Yes, Delete</button>
+        <a href="/expenses/" class="btn btn-outline-secondary ms-2">Cancel</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

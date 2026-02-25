@@ -1,0 +1,31 @@
+{% extends 'base.html' %} {% block content %}
+<h4 class="mb-4">🏷️ Categories</h4>
+<div class="row">
+  <div class="col-md-5">
+    <div class="card p-4">
+      <h5>Add Category</h5>
+      <form method="POST">
+        {% csrf_token %} {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Add</button>
+      </form>
+    </div>
+  </div>
+  <div class="col-md-7">
+    <div class="card p-4">
+      <h5>Your Categories</h5>
+      <div class="row">
+        {% for cat in categories %}
+        <div class="col-6 mb-2">
+          <div class="p-3 border rounded">{{ cat.icon }} {{ cat.name }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

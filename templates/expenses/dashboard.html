@@ -1,0 +1,65 @@
+{% extends 'base.html' %} {% block content %}
+<h4 class="mb-4">📊 Dashboard — {{ month }}</h4>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card stat-card p-4">
+      <h6>Total Spent This Month</h6>
+      <h2>₹{{ total }}</h2>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>Spending by Category</h5>
+      <canvas id="pieChart"></canvas>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card p-4">
+      <h5>Recent Expenses</h5>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in recent %}
+          <tr>
+            <td>{{ e.title }}</td>
+            <td>{{ e.category }}</td>
+            <td>₹{{ e.amount }}</td>
+            <td>{{ e.date }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="4" class="text-center text-muted">No expenses yet!</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <a href="/expenses/add/" class="btn btn-primary btn-sm">+ Add Expense</a>
+    </div>
+  </div>
+</div>
+{% endblock %} {% block scripts %}
+<script>
+  const ctx = document.getElementById('pieChart').getContext('2d');
+  new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+          labels: {{ chart_labels|safe }},
+          datasets: [{
+              data: {{ chart_values|safe }},
+              backgroundColor: ['#667eea','#764ba2','#f093fb','#4facfe','#43e97b','#fa709a'],
+          }]
+      }
+  });
+</script>
+{% endblock %}
